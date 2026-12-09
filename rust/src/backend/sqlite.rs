@@ -151,7 +151,6 @@ fn column_meta(stmt: &rusqlite::Statement) -> ColumnMeta {
     // substring scans. Names are `Arc<str>` so `to_named` shares one
     // allocation across all rows.
     stmt.columns()
-        .iter()
         .map(|c| {
             (
                 Arc::from(c.name()),
