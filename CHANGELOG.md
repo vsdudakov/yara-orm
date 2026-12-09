@@ -12,8 +12,11 @@ All notable changes to **yara-orm** are documented here. The format is based on
   `deadpool-postgres` 0.15, `deadpool-sqlite` 0.15 with `rusqlite` 0.43, which
   bundles SQLite 3.54.1 (#32, #36). `deadpool-sqlite` 0.15 requires
   `rusqlite` 0.43, so both move together; no API change for users.
-- **Dev tooling:** `ruff` 0.17.6 and `ty` 1.1.0 in the `lint` group; the
+- **Dev tooling:** `ruff` 0.17.6 and `ty` 1.3.0 in the `lint` group; the
   `ty: ignore` comments use the rule names ty 1.1.0 renamed (#33, #35, #37).
+  The build and test tools move to their latest releases: `maturin` 1.16,
+  `pytest` 9.2, `pytest-asyncio` 1.5, and `mkdocs-material` 9.8 for the docs.
+  Every other direct Rust dependency is already on its latest release line.
 - **Releases** are published to PyPI with trusted publishing (OIDC) instead of
   an API token (#34).
 
