@@ -30,7 +30,10 @@ jobs:
           - { os: windows-latest, target: x64 }
     steps:
       - uses: actions/checkout@v7
+      # Linux wheels build inside the manylinux container, which ships every
+      # CPython; the host runner needs none (Ubuntu 26.04 images have no 3.9).
       - uses: actions/setup-python@v7
+        if: runner.os != 'Linux'
         with:
           python-version: ${{ matrix.python-version }}
       - name: Build wheel
