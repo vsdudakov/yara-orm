@@ -239,7 +239,7 @@ class YaraModelFactory(factory_boy.Factory[TModel]):
     :meth:`_build`.
     """
 
-    class Meta:  # ty: ignore[invalid-attribute-override]
+    class Meta:
         """Marks the base factory abstract; subclasses set ``model``."""
 
         abstract = True
@@ -337,7 +337,7 @@ class YaraModelFactory(factory_boy.Factory[TModel]):
     @classmethod
     # The awaitable return type deliberately diverges from factory_boy's sync
     # signature — that *is* the integration.
-    def create(cls, **kwargs: Any) -> Coroutine[Any, Any, TModel]:  # ty: ignore[invalid-method-override]
+    def create(cls, **kwargs: Any) -> Coroutine[Any, Any, TModel]:  # ty: ignore[incompatible-method-override]
         """Create and persist an instance: ``obj = await MyFactory.create()``.
 
         Args:
@@ -350,7 +350,7 @@ class YaraModelFactory(factory_boy.Factory[TModel]):
 
     @classmethod
     # Awaitable on purpose, like ``create`` above.
-    async def create_batch(cls, size: int, **kwargs: Any) -> list[TModel]:  # ty: ignore[invalid-method-override]
+    async def create_batch(cls, size: int, **kwargs: Any) -> list[TModel]:  # ty: ignore[incompatible-method-override]
         """Create and persist ``size`` instances, one after another.
 
         Creations run sequentially (not ``asyncio.gather``): shared sub-factory

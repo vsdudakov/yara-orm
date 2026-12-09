@@ -174,7 +174,7 @@ def resolved_fk(
         The same field, carrying the resolved target info.
     """
     # Dynamic stamp: only fields routed through this wrapper carry it.
-    field._resolved_target = {  # ty: ignore[unresolved-attribute]
+    field._resolved_target = {  # ty: ignore[missing-attribute]
         "table": table,
         "pk": pk,
         "kind": kind,
