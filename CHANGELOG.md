@@ -4,6 +4,19 @@ All notable changes to **yara-orm** are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.19.2] - 2026-12-10
+
+### Changed
+
+- **Engine dependencies updated.** `pyo3` and `pyo3-async-runtimes` 0.30,
+  `deadpool-postgres` 0.15, `deadpool-sqlite` 0.15 with `rusqlite` 0.43, which
+  bundles SQLite 3.54.1 (#32, #36). `deadpool-sqlite` 0.15 requires
+  `rusqlite` 0.43, so both move together; no API change for users.
+- **Dev tooling:** `ruff` 0.17.6 and `ty` 1.1.0 in the `lint` group; the
+  `ty: ignore` comments use the rule names ty 1.1.0 renamed (#33, #35, #37).
+- **Releases** are published to PyPI with trusted publishing (OIDC) instead of
+  an API token (#34).
+
 ## [1.19.1] - 2026-10-12
 
 ### Fixed
